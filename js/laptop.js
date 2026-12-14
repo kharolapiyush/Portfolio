@@ -240,7 +240,9 @@ export function createLaptop({ canvas, screenUI, getProgress, reducedMotion, onR
   let openT = reducedMotion ? 1 : 0;           // lid opening animation
   let pSmooth = getProgress();
   const pointer = { x: 0, y: 0, sx: 0, sy: 0 };
-  let dragYaw = 0, dragVel = 0, dragging = false, dragStartX = 0, lastDragX = 0, dragMoved = false;
+  // drag-to-spin: dragYaw (rad) springs back to 0 after release; dragVel in rad/s
+  let dragYaw = 0, dragVel = 0, dragging = false, dragStartX = 0, lastDragX = 0, lastDragT = 0, dragMoved = false;
+  let tiltLock = null;   // cursor position at release; hover tilt resumes once it moves away
 
   const tmp = { C: new THREE.Vector3(), N: new THREE.Vector3(), P: new THREE.Vector3(), T: new THREE.Vector3(), P0: new THREE.Vector3(), P1: new THREE.Vector3(), T0: new THREE.Vector3() };
 
@@ -272,7 +274,17 @@ export function createLaptop({ canvas, screenUI, getProgress, reducedMotion, onR
     const follow = 1 - Math.pow(0.002, dt);
     pointer.sx += (pointer.x - pointer.sx) * follow;
     pointer.sy += (pointer.y - pointer.sy) * follow;
-    if (!dragging) { dragYaw += dragVel; dragVel *= Math.pow(0.02, dt); dragYaw *= Math.pow(0.18, dt); }
+    if (!dragging) {
+      // critically damped spring back to centre (~0.7 s), frame-rate independent
+      const k = 38, c = 2 * Math.sqrt(k);
+      const steps = Math.ceil(dt / 0.008);
+      const h = dt / steps;
+      for (let i = 0; i < steps; i++) {
+        dragVel += (-k * dragYaw - c * dragVel) * h;
+        dragYaw += dragVel * h;
+      }
+      if (Math.abs(dragYaw) < 0.0004 && Math.abs(dragVel) < 0.004) { dragYaw = 0; dragVel = 0; }
+    }
 
     const a = smooth(range(pSmooth, 0, 0.45));    // turn to face the viewer
     const b = smooth(range(pSmooth, 0.38, 0.92)); // dolly into the screen
@@ -311,7 +323,7 @@ export function createLaptop({ canvas, screenUI, getProgress, reducedMotion, onR
     const animating = screenUI.step(dt);
 
     return openT < 1 || animating || pSmooth !== p || Math.abs(pointer.x - pointer.sx) > 0.001 ||
-      Math.abs(pointer.y - pointer.sy) > 0.001 || Math.abs(dragYaw) > 0.0005 || Math.abs(dragVel) > 0.0005;
+      Math.abs(pointer.y - pointer.sy) > 0.001 || dragging || dragYaw !== 0 || dragVel !== 0;
   }
 
   let firstFrame = true;
@@ -342,27 +354,45 @@ export function createLaptop({ canvas, screenUI, getProgress, reducedMotion, onR
   }
   canvas.addEventListener('pointermove', (ev) => {
     const r = canvas.getBoundingClientRect();
-    pointer.x = ((ev.clientX - r.left) / r.width) * 2 - 1;
-    pointer.y = ((ev.clientY - r.top) / r.height) * 2 - 1;
     if (dragging) {
+      const now = performance.now();
       const dx = (ev.clientX - lastDragX) / r.width;
       if (Math.abs(ev.clientX - dragStartX) > 6) dragMoved = true;
-      dragYaw += dx * 2.4; dragVel = dx * 0.8; lastDragX = ev.clientX;
+      dragYaw = clamp(dragYaw + dx * 2.4, -1.2, 1.2);
+      const dtMove = Math.max(0.008, (now - lastDragT) / 1000);
+      dragVel = clamp((dx * 2.4) / dtMove, -6, 6);          // rad/s, for the release flick
+      lastDragX = ev.clientX; lastDragT = now;
     } else if (ev.pointerType === 'mouse') {
+      // after a drag, hold the hover tilt at centre until the cursor really moves again
+      if (tiltLock && Math.hypot(ev.clientX - tiltLock.x, ev.clientY - tiltLock.y) > 60) tiltLock = null;
+      if (!tiltLock) {
+        pointer.x = ((ev.clientX - r.left) / r.width) * 2 - 1;
+        pointer.y = ((ev.clientY - r.top) / r.height) * 2 - 1;
+      }
       const s = screenHit(ev);
       canvas.style.cursor = s && screenUI.pointer(s.x, s.y) ? 'pointer' : 'grab';
       if (!s) screenUI.pointer(-1, -1);
     }
     start();
   });
-  canvas.addEventListener('pointerleave', () => { pointer.x = pointer.y = 0; screenUI.pointer(-1, -1); start(); });
+  canvas.addEventListener('pointerleave', () => { if (!dragging) { pointer.x = pointer.y = 0; screenUI.pointer(-1, -1); start(); } });
   canvas.addEventListener('pointerdown', (ev) => {
-    dragging = true; dragMoved = false; dragStartX = lastDragX = ev.clientX; dragVel = 0;
+    dragging = true; dragMoved = false; dragVel = 0;
+    dragStartX = lastDragX = ev.clientX; lastDragT = performance.now();
+    pointer.x = pointer.y = 0;                                // no hover tilt while spinning
+    // keep receiving move/up events even if the release happens over an overlay or outside the window
+    try { canvas.setPointerCapture(ev.pointerId); } catch { /* ignore */ }
     if (ev.pointerType === 'mouse') canvas.style.cursor = 'grabbing';
+    start();
   });
   const endDrag = (ev) => {
     if (!dragging) return;
     dragging = false;
+    try { canvas.releasePointerCapture(ev.pointerId); } catch { /* ignore */ }
+    // a stale flick (pointer held still before release) shouldn't throw the laptop
+    if (performance.now() - lastDragT > 80) dragVel = 0;
+    pointer.x = pointer.y = 0;
+    tiltLock = { x: ev.clientX, y: ev.clientY };
     if (ev.pointerType === 'mouse') canvas.style.cursor = 'grab';
     if (!dragMoved && ev.type === 'pointerup') {
       const s = screenHit(ev);
@@ -372,6 +402,8 @@ export function createLaptop({ canvas, screenUI, getProgress, reducedMotion, onR
   };
   canvas.addEventListener('pointerup', endDrag);
   canvas.addEventListener('pointercancel', endDrag);
+  canvas.addEventListener('lostpointercapture', endDrag);
+  addEventListener('blur', () => endDrag({ pointerId: -1, pointerType: 'mouse', type: 'blur', clientX: 0, clientY: 0 }));
 
   addEventListener('resize', () => { renderer.setPixelRatio(Math.min(devicePixelRatio, isSmall() ? 1.5 : 2)); resize(); start(); });
   new ResizeObserver(resize).observe(canvas);
