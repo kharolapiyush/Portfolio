@@ -1,58 +1,109 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TopicWise Quiz Generator — Case Study | Piyush Kharola</title>
-<meta name="description" content="Lets students take topic-based quizzes and track scores. An admin interface generates quiz links and shows the leaderboard.">
-<link rel="stylesheet" href="casestudy.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>TopicWise Quiz Generator — Case Study · Piyush Kharola</title>
+  <meta name="description" content="Lets students take topic-based quizzes and track scores. An admin interface generates quiz links and shows the leaderboard.">
+  <link rel="canonical" href="https://piyushkharola.xyz/topicwise-quiz.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="TopicWise Quiz Generator — Piyush Kharola">
+  <meta property="og:description" content="Lets students take topic-based quizzes and track scores. An admin interface generates quiz links and shows the leaderboard.">
+  <meta property="og:image" content="https://piyushkharola.xyz/assets/img/piyush-portrait.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%232f6df6'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='34' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/case.css">
+  <script>
+    (function () {
+      var t = localStorage.getItem('theme');
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
 </head>
-<body>
-<nav class="cs-nav" aria-label="Case study navigation">
-  <div class="brand"><span class="mono">P</span> Piyush Kharola</div>
-  <a class="back" href="index.html#projects">← Back to Portfolio</a>
-</nav>
+<body class="case-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="app">
+    <header class="toolbar">
+      <a class="brand" href="index.html#projects" aria-label="Piyush Kharola — back to portfolio">
+        <img src="assets/img/piyush-avatar.jpg" alt="" width="34" height="34">
+        <span><strong>Piyush Kharola</strong><small>Software Engineer &amp; iOS Developer</small></span>
+      </a>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html#projects">Projects.xcodeproj</a><span aria-hidden="true">›</span><b>TopicWiseQuiz.swift</b></nav>
+      <div class="toolbar-actions">
+        <div class="segmented segmented-sm" role="group" aria-label="Appearance">
+          <button type="button" data-theme-set="light" aria-label="Light theme"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6"/></svg><span class="hide-md">Light</span></button>
+          <button type="button" data-theme-set="dark" aria-label="Dark theme"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1Z"/></svg><span class="hide-md">Dark</span></button>
+        </div>
+        <a class="btn btn-primary" href="index.html#contact">Message Piyush</a>
+      </div>
+    </header>
 
-<main class="cs-wrap">
-  <div class="cs-eyebrow">Case Study · 02</div>
-  <h1 class="cs-title">TopicWise Quiz Generator</h1>
-  <p class="cs-tag">Lets students take topic-based quizzes and track scores. An admin interface generates quiz links and shows the leaderboard.</p>
+    <div class="layout">
+      <nav class="navigator" aria-label="Case studies">
+        <a class="back-link" href="index.html#projects">← Back to portfolio</a>
+        <p class="nav-root"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 4.5v8h13v-7H7.5l-1.5-1.5z"/></svg>Projects</p>
+        <ul class="files">
+          <li><a href="timetable-generator.html"><i class="fi fi-swift"></i><span><b>TimetableGenerator.swift</b><small>Timetable Generator</small></span></a></li>
+          <li><a href="topicwise-quiz.html" class="active" aria-current="page"><i class="fi fi-swift"></i><span><b>TopicWiseQuiz.swift</b><small>TopicWise Quiz</small></span></a></li>
+          <li><a href="nfc-attendance.html"><i class="fi fi-swift"></i><span><b>NFCAttendancePro.swift</b><small>NFC Attendance Pro</small></span></a></li>
+          <li><a href="cli-ecommerce.html"><i class="fi fi-swift"></i><span><b>CLIECommerce.swift</b><small>CLI E-Commerce</small></span></a></li>
+        </ul>
+      </nav>
 
-  <div class="cs-meta">
-    <div>Focus<strong>Web App · Topic-Based Quizzes</strong></div>
+      <main class="content case" id="main">
+        <header class="case-hero">
+          <p class="eyebrow"><i class="fi fi-proj"></i>Case study · 02</p>
+          <h1>TopicWise Quiz Generator</h1>
+          <p class="lead">Lets students take topic-based quizzes and track scores. An admin interface generates quiz links and shows the leaderboard.</p>
+          <dl class="case-meta">
+            <div><dt>Focus</dt><dd>Web app · Topic-based quizzes</dd></div>
+            <div><dt>Type</dt><dd>Full-stack web application</dd></div>
+            <div><dt>Backend</dt><dd>Java 17 · Spring Boot</dd></div>
+            <div><dt>Frontend</dt><dd>HTML · CSS · JavaScript</dd></div>
+          </dl>
+          <div class="case-links">
+            <a class="btn btn-primary" href="https://github.com/kharolapiyush/Quiz_Generator" target="_blank" rel="noopener">View source on GitHub ↗</a>
+            <a class="btn btn-ghost" href="index.html#projects">All projects</a>
+          </div>
+        </header>
+
+        <div class="case-body">
+          <div>
+            <section><h2>Overview</h2><p>TopicWise is a full-stack, web-based quiz application with a Java Spring Boot backend and an HTML, CSS and JavaScript frontend.</p><p>It generates topic-based quizzes, manages user authentication, tracks scores, and gives administrators quiz-link generation and a leaderboard.</p></section>
+            <section><h2>The problem</h2><p>Running a topic-specific quiz involves choosing questions, distributing access and collecting scores — usually across several manual steps.</p></section>
+            <section><h2>Key features</h2><ul class="features"><li>Topic-based quizzes drawn from a question bank</li><li>User sign-in and score submission through the Spring Boot API</li><li>Score tracking for students</li><li>Admin quiz-link generation</li><li>Student leaderboard for administrators</li></ul></section>
+            <section><h2>How it works</h2>
+              <div class="flow" aria-label="Data flow"><span>Browser frontend</span><i aria-hidden="true">→</i><span>REST controllers</span><i aria-hidden="true">→</i><span>Auth · Quiz · Admin</span><i aria-hidden="true">→</i><span>Services</span><i aria-hidden="true">→</i><span>Questions · Scores · Links</span></div>
+              <p>An HTML, CSS and JavaScript frontend calls Spring Boot REST controllers for authentication, quizzes and admin operations. The backend keeps question selection, score handling and link generation in separate services.</p>
+            </section>
+            <section><h2>Notes</h2><p>The public source describes a local application. The repository has the setup and implementation details.</p></section>
+            <section><h2>Technologies</h2><p class="chips"><span>Java 17</span><span>Spring Boot</span><span>REST APIs</span><span>HTML</span><span>CSS</span><span>JavaScript</span></p></section>
+          </div>
+          <aside class="case-side">
+            <div class="sim">
+              <div class="sim-bar"><span class="lights"><i></i><i></i><i></i></span><span>Preview · TopicWise Quiz</span></div>
+              <div class="sim-screen" id="casePreview" data-project="quiz"></div>
+              <p class="sim-note">Illustrative preview drawn for this portfolio — not a screenshot.</p>
+            </div>
+          </aside>
+        </div>
+
+        <nav class="case-pager" aria-label="More case studies">
+          <a href="timetable-generator.html"><small>← Previous</small><b>Timetable Generator</b></a>
+          <a class="next" href="nfc-attendance.html"><small>Next →</small><b>NFC Attendance Pro</b></a>
+        </nav>
+
+        <footer class="footer">
+          <span>© <span id="year">2026</span> Piyush Kharola</span>
+          <a href="index.html">piyushkharola.xyz</a>
+        </footer>
+      </main>
+    </div>
   </div>
-
-  <section class="cs-section">
-    <h2 class="cs-h2">The Problem</h2>
-    <p>Running a topic-specific quiz involves choosing questions, distributing access, and collecting scores.</p>
-  </section>
-
-  <section class="cs-section">
-    <h2 class="cs-h2">The Approach</h2>
-    <ul>
-      <li>Offer topic-based quizzes from a question bank.</li>
-      <li>Provide sign-in and submit scores through the Spring Boot API.</li>
-      <li>Let admins generate quiz links and view the student leaderboard.</li>
-    </ul>
-  </section>
-
-  <section class="cs-section">
-    <h2 class="cs-h2">Architecture</h2>
-    <p>An HTML, CSS, and JavaScript frontend calls Spring Boot REST controllers for authentication, quizzes, and admin operations. The backend keeps question selection, score handling, and link generation in separate services.</p>
-    <div class="cs-stack"><span>Java 17</span><span>Spring Boot</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>REST APIs</span></div>
-  </section>
-
-  <section class="cs-section">
-    <h2 class="cs-h2">Running the Project</h2>
-    <p>The public source describes a local application. The portfolio links to the repository for setup and implementation details.</p>
-  </section>
-
-  <div class="cs-cta">
-    <a class="cs-btn" href="https://github.com/kharolapiyush/Quiz_Generator" target="_blank" rel="noopener">View Source ↗</a>
-    <a class="cs-btn ghost" href="index.html#projects">← All Projects</a>
-  </div>
-</main>
-
-<footer class="cs-footer">Piyush Kharola · © 2026</footer>
+  <script type="module" src="js/case.js"></script>
 </body>
 </html>

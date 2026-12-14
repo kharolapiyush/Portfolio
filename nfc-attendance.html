@@ -1,54 +1,109 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NFC Attendance Pro — Case Study | Piyush Kharola</title>
-<meta name="description" content="Records attendance from NFC scans with webcam verification, live updates, and PDF reports.">
-<link rel="stylesheet" href="casestudy.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NFC Attendance Pro — Case Study · Piyush Kharola</title>
+  <meta name="description" content="Records attendance from NFC scans with webcam verification, live updates and PDF reports.">
+  <link rel="canonical" href="https://piyushkharola.xyz/nfc-attendance.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="NFC Attendance Pro — Piyush Kharola">
+  <meta property="og:description" content="Records attendance from NFC scans with webcam verification, live updates and PDF reports.">
+  <meta property="og:image" content="https://piyushkharola.xyz/assets/img/piyush-portrait.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%232f6df6'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='34' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/case.css">
+  <script>
+    (function () {
+      var t = localStorage.getItem('theme');
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
 </head>
-<body>
-<nav class="cs-nav" aria-label="Case study navigation">
-  <div class="brand"><span class="mono">P</span> Piyush Kharola</div>
-  <a class="back" href="index.html#projects">← Back to Portfolio</a>
-</nav>
+<body class="case-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="app">
+    <header class="toolbar">
+      <a class="brand" href="index.html#projects" aria-label="Piyush Kharola — back to portfolio">
+        <img src="assets/img/piyush-avatar.jpg" alt="" width="34" height="34">
+        <span><strong>Piyush Kharola</strong><small>Software Engineer &amp; iOS Developer</small></span>
+      </a>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html#projects">Projects.xcodeproj</a><span aria-hidden="true">›</span><b>NFCAttendancePro.swift</b></nav>
+      <div class="toolbar-actions">
+        <div class="segmented segmented-sm" role="group" aria-label="Appearance">
+          <button type="button" data-theme-set="light" aria-label="Light theme"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6"/></svg><span class="hide-md">Light</span></button>
+          <button type="button" data-theme-set="dark" aria-label="Dark theme"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1Z"/></svg><span class="hide-md">Dark</span></button>
+        </div>
+        <a class="btn btn-primary" href="index.html#contact">Message Piyush</a>
+      </div>
+    </header>
 
-<main class="cs-wrap">
-  <div class="cs-eyebrow">Case Study · 03</div>
-  <h1 class="cs-title">NFC Attendance Pro</h1>
-  <p class="cs-tag">Records attendance from NFC scans with webcam verification, live updates, and PDF reports.</p>
+    <div class="layout">
+      <nav class="navigator" aria-label="Case studies">
+        <a class="back-link" href="index.html#projects">← Back to portfolio</a>
+        <p class="nav-root"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 4.5v8h13v-7H7.5l-1.5-1.5z"/></svg>Projects</p>
+        <ul class="files">
+          <li><a href="timetable-generator.html"><i class="fi fi-swift"></i><span><b>TimetableGenerator.swift</b><small>Timetable Generator</small></span></a></li>
+          <li><a href="topicwise-quiz.html"><i class="fi fi-swift"></i><span><b>TopicWiseQuiz.swift</b><small>TopicWise Quiz</small></span></a></li>
+          <li><a href="nfc-attendance.html" class="active" aria-current="page"><i class="fi fi-swift"></i><span><b>NFCAttendancePro.swift</b><small>NFC Attendance Pro</small></span></a></li>
+          <li><a href="cli-ecommerce.html"><i class="fi fi-swift"></i><span><b>CLIECommerce.swift</b><small>CLI E-Commerce</small></span></a></li>
+        </ul>
+      </nav>
 
-  <div class="cs-meta">
-    <div>Focus<strong>Attendance · NFC &amp; Computer Vision</strong></div>
+      <main class="content case" id="main">
+        <header class="case-hero">
+          <p class="eyebrow"><i class="fi fi-proj"></i>Case study · 03</p>
+          <h1>NFC Attendance Pro</h1>
+          <p class="lead">Records attendance from NFC scans with webcam verification, live updates and PDF reports.</p>
+          <dl class="case-meta">
+            <div><dt>Focus</dt><dd>Attendance · NFC &amp; computer vision</dd></div>
+            <div><dt>Timeline</dt><dd>Jul – Dec 2025</dd></div>
+            <div><dt>Type</dt><dd>Course project</dd></div>
+            <div><dt>Stack</dt><dd>Python · Flask · OpenCV</dd></div>
+          </dl>
+          <div class="case-links">
+            <span class="muted">Source code not public</span>
+            <a class="btn btn-ghost" href="index.html#projects">All projects</a>
+          </div>
+        </header>
+
+        <div class="case-body">
+          <div>
+            <section><h2>Overview</h2><p>An online attendance management system that uses an NFC card reader to check students in automatically and record their attendance.</p><p>Each scan is verified with a webcam photo, and connected users see the present and absent lists update live.</p></section>
+            <section><h2>The problem</h2><p>Classroom attendance needs both a quick check-in flow and records that are easy to review later.</p></section>
+            <section><h2>Key features</h2><ul class="features"><li>NFC reader combined with OpenCV webcam capture: students are verified by UID and a photo is saved at scan time</li><li>WebSocket updates push present/absent lists and attendance statistics to connected users</li><li>Session management, duplicate-scan prevention and manual attendance entry</li><li>Excel-based student records and generated PDF reports</li><li>REST API endpoints for student management, attendance operations, session control, reporting and data export</li></ul></section>
+            <section><h2>How it works</h2>
+              <div class="flow" aria-label="Data flow"><span>NFC scan (UID)</span><i aria-hidden="true">→</i><span>OpenCV photo</span><i aria-hidden="true">→</i><span>Flask REST API</span><i aria-hidden="true">→</i><span>Flask-SocketIO</span><i aria-hidden="true">→</i><span>Pandas · ReportLab</span></div>
+              <p>The attendance flow combines NFC scans with webcam verification. Flask exposes the records through REST APIs, Flask-SocketIO sends live updates, and Pandas and ReportLab handle reporting.</p>
+            </section>
+            <section><h2>Notes</h2><p>The source code for this project is not public.</p></section>
+            <section><h2>Technologies</h2><p class="chips"><span>Python</span><span>Flask</span><span>Flask-SocketIO</span><span>NFC</span><span>OpenCV</span><span>Pandas</span><span>ReportLab</span></p></section>
+          </div>
+          <aside class="case-side">
+            <div class="sim">
+              <div class="sim-bar"><span class="lights"><i></i><i></i><i></i></span><span>Preview · NFC Attendance Pro</span></div>
+              <div class="sim-screen" id="casePreview" data-project="nfc"></div>
+              <p class="sim-note">Illustrative preview drawn for this portfolio — not a screenshot.</p>
+            </div>
+          </aside>
+        </div>
+
+        <nav class="case-pager" aria-label="More case studies">
+          <a href="topicwise-quiz.html"><small>← Previous</small><b>TopicWise Quiz</b></a>
+          <a class="next" href="cli-ecommerce.html"><small>Next →</small><b>CLI E-Commerce</b></a>
+        </nav>
+
+        <footer class="footer">
+          <span>© <span id="year">2026</span> Piyush Kharola</span>
+          <a href="index.html">piyushkharola.xyz</a>
+        </footer>
+      </main>
+    </div>
   </div>
-
-  <section class="cs-section">
-    <h2 class="cs-h2">The Problem</h2>
-    <p>Classroom attendance needs both a quick check-in flow and records that are easy to review later.</p>
-  </section>
-
-  <section class="cs-section">
-    <h2 class="cs-h2">The Approach</h2>
-    <ul>
-      <li>Record student attendance using NFC.</li>
-      <li>Use OpenCV for webcam verification.</li>
-      <li>Expose Flask REST APIs and send live updates through Flask-SocketIO.</li>
-      <li>Process records with Pandas and generate PDF reports with ReportLab.</li>
-    </ul>
-  </section>
-
-  <section class="cs-section">
-    <h2 class="cs-h2">Architecture</h2>
-    <p>The attendance flow combines NFC scans and webcam verification. Flask exposes the records through REST APIs. Flask-SocketIO sends updates, while Pandas and ReportLab support reporting.</p>
-    <div class="cs-stack"><span>Python</span><span>Flask</span><span>Flask-SocketIO</span><span>NFC</span><span>OpenCV</span><span>Pandas</span><span>ReportLab</span></div>
-  </section>
-
-  <div class="cs-cta">
-
-    <a class="cs-btn ghost" href="index.html#projects">← All Projects</a>
-  </div>
-</main>
-
-<footer class="cs-footer">Piyush Kharola · © 2026</footer>
+  <script type="module" src="js/case.js"></script>
 </body>
 </html>

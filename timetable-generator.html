@@ -1,58 +1,109 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Advanced Timetable Generator &amp; Conflict Resolver — Case Study | Piyush Kharola</title>
-<meta name="description" content="Generates college timetables, flags scheduling conflicts, and supports local repairs when classes need to move.">
-<link rel="stylesheet" href="casestudy.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Advanced Timetable Generator &amp; Conflict Resolver — Case Study · Piyush Kharola</title>
+  <meta name="description" content="Generates college timetables, flags scheduling conflicts, and supports local repairs when classes need to move.">
+  <link rel="canonical" href="https://piyushkharola.xyz/timetable-generator.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Advanced Timetable Generator &amp; Conflict Resolver — Piyush Kharola">
+  <meta property="og:description" content="Generates college timetables, flags scheduling conflicts, and supports local repairs when classes need to move.">
+  <meta property="og:image" content="https://piyushkharola.xyz/assets/img/piyush-portrait.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%232f6df6'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='34' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/case.css">
+  <script>
+    (function () {
+      var t = localStorage.getItem('theme');
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
 </head>
-<body>
-<nav class="cs-nav" aria-label="Case study navigation">
-  <div class="brand"><span class="mono">P</span> Piyush Kharola</div>
-  <a class="back" href="index.html#projects">← Back to Portfolio</a>
-</nav>
+<body class="case-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="app">
+    <header class="toolbar">
+      <a class="brand" href="index.html#projects" aria-label="Piyush Kharola — back to portfolio">
+        <img src="assets/img/piyush-avatar.jpg" alt="" width="34" height="34">
+        <span><strong>Piyush Kharola</strong><small>Software Engineer &amp; iOS Developer</small></span>
+      </a>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html#projects">Projects.xcodeproj</a><span aria-hidden="true">›</span><b>TimetableGenerator.swift</b></nav>
+      <div class="toolbar-actions">
+        <div class="segmented segmented-sm" role="group" aria-label="Appearance">
+          <button type="button" data-theme-set="light" aria-label="Light theme"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6"/></svg><span class="hide-md">Light</span></button>
+          <button type="button" data-theme-set="dark" aria-label="Dark theme"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1Z"/></svg><span class="hide-md">Dark</span></button>
+        </div>
+        <a class="btn btn-primary" href="index.html#contact">Message Piyush</a>
+      </div>
+    </header>
 
-<main class="cs-wrap">
-  <div class="cs-eyebrow">Case Study · 01</div>
-  <h1 class="cs-title">Advanced Timetable Generator &amp; Conflict Resolver</h1>
-  <p class="cs-tag">Generates college timetables, flags scheduling conflicts, and supports local repairs when classes need to move.</p>
+    <div class="layout">
+      <nav class="navigator" aria-label="Case studies">
+        <a class="back-link" href="index.html#projects">← Back to portfolio</a>
+        <p class="nav-root"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 4.5v8h13v-7H7.5l-1.5-1.5z"/></svg>Projects</p>
+        <ul class="files">
+          <li><a href="timetable-generator.html" class="active" aria-current="page"><i class="fi fi-swift"></i><span><b>TimetableGenerator.swift</b><small>Timetable Generator</small></span></a></li>
+          <li><a href="topicwise-quiz.html"><i class="fi fi-swift"></i><span><b>TopicWiseQuiz.swift</b><small>TopicWise Quiz</small></span></a></li>
+          <li><a href="nfc-attendance.html"><i class="fi fi-swift"></i><span><b>NFCAttendancePro.swift</b><small>NFC Attendance Pro</small></span></a></li>
+          <li><a href="cli-ecommerce.html"><i class="fi fi-swift"></i><span><b>CLIECommerce.swift</b><small>CLI E-Commerce</small></span></a></li>
+        </ul>
+      </nav>
 
-  <div class="cs-meta">
-    <div>Focus<strong>Scheduling · Constraint Satisfaction</strong></div>
+      <main class="content case" id="main">
+        <header class="case-hero">
+          <p class="eyebrow"><i class="fi fi-proj"></i>Case study · 01</p>
+          <h1>Advanced Timetable Generator &amp; Conflict Resolver</h1>
+          <p class="lead">Generates college timetables, flags scheduling conflicts, and supports local repairs when classes need to move.</p>
+          <dl class="case-meta">
+            <div><dt>Focus</dt><dd>Scheduling · Constraint satisfaction</dd></div>
+            <div><dt>Timeline</dt><dd>Jan – Apr 2026</dd></div>
+            <div><dt>Type</dt><dd>Course project</dd></div>
+            <div><dt>Stack</dt><dd>Python · C++ · Streamlit</dd></div>
+          </dl>
+          <div class="case-links">
+            <a class="btn btn-primary" href="https://github.com/kharolapiyush/Time_Table_Generator_and_Conflict_Resolver" target="_blank" rel="noopener">View source on GitHub ↗</a>
+            <a class="btn btn-ghost" href="index.html#projects">All projects</a>
+          </div>
+        </header>
+
+        <div class="case-body">
+          <div>
+            <section><h2>Overview</h2><p>An intelligent scheduling system that automates the creation and management of college class schedules. It treats timetabling as a constraint satisfaction problem, using backtracking with greedy heuristics to produce conflict-free timetables.</p><p>When a schedule needs to change, it supports minimal-change rescheduling instead of regenerating everything from scratch.</p></section>
+            <section><h2>The problem</h2><p>College schedules have to fit classes into available rooms and time slots without double-booking teachers, rooms or student groups.</p></section>
+            <section><h2>Key features</h2><ul class="features"><li>C++ constraint solver using backtracking and greedy heuristics</li><li>Automated feasibility checks and conflict detection</li><li>Review conflicts and make manual edits</li><li>Localised rescheduling without regenerating the entire timetable</li><li>Views by section, faculty or room, workload analytics and PDF export</li></ul></section>
+            <section><h2>How it works</h2>
+              <div class="flow" aria-label="Data flow"><span>Streamlit UI</span><i aria-hidden="true">→</i><span>JSON request</span><i aria-hidden="true">→</i><span>C++ solver</span><i aria-hidden="true">→</i><span>Conflict detector</span><i aria-hidden="true">→</i><span>Rescheduler</span><i aria-hidden="true">→</i><span>Views · Analytics · PDF</span></div>
+              <p>The Python and Streamlit interfaces send JSON requests to a C++ backend. The scheduler, conflict detector and rescheduler run in the backend, and the dashboard turns the returned assignments into timetable views and reports.</p>
+            </section>
+            <section><h2>Notes</h2><p>Difficult move requests can reach the configured timeout. The editor surfaces the failure so the operator can choose a different slot or adjust the timeout.</p></section>
+            <section><h2>Technologies</h2><p class="chips"><span>Python</span><span>C++</span><span>Streamlit</span><span>Backtracking</span><span>Greedy heuristics</span><span>JSON</span></p></section>
+          </div>
+          <aside class="case-side">
+            <div class="sim">
+              <div class="sim-bar"><span class="lights"><i></i><i></i><i></i></span><span>Preview · Timetable Generator</span></div>
+              <div class="sim-screen" id="casePreview" data-project="timetable"></div>
+              <p class="sim-note">Illustrative preview drawn for this portfolio — not a screenshot.</p>
+            </div>
+          </aside>
+        </div>
+
+        <nav class="case-pager" aria-label="More case studies">
+          <a href="cli-ecommerce.html"><small>← Previous</small><b>CLI E-Commerce</b></a>
+          <a class="next" href="topicwise-quiz.html"><small>Next →</small><b>TopicWise Quiz</b></a>
+        </nav>
+
+        <footer class="footer">
+          <span>© <span id="year">2026</span> Piyush Kharola</span>
+          <a href="index.html">piyushkharola.xyz</a>
+        </footer>
+      </main>
+    </div>
   </div>
-
-  <section class="cs-section">
-    <h2 class="cs-h2">The Problem</h2>
-    <p>College schedules have to fit classes into available rooms and time slots without double-booking teachers, rooms, or student groups.</p>
-  </section>
-
-  <section class="cs-section">
-    <h2 class="cs-h2">The Approach</h2>
-    <ul>
-      <li>Generate schedules with a C++ constraint solver that uses backtracking and greedy heuristics.</li>
-      <li>Review conflicts, make manual edits, and try localized rescheduling without regenerating the entire timetable.</li>
-      <li>Explore schedules by section, faculty, or room, inspect workload analytics, and export a PDF.</li>
-    </ul>
-  </section>
-
-  <section class="cs-section">
-    <h2 class="cs-h2">Architecture</h2>
-    <p>The Python and Streamlit interfaces send JSON requests to a C++ backend. The scheduler, conflict detector, and rescheduler run in the backend. The dashboard turns the returned assignments into timetable views and reports.</p>
-    <div class="cs-stack"><span>Python</span><span>C++</span><span>Streamlit</span><span>Backtracking</span><span>Greedy heuristics</span></div>
-  </section>
-
-  <section class="cs-section">
-    <h2 class="cs-h2">Running the Project</h2>
-    <p>Difficult move requests can reach the configured timeout. The editor surfaces the failure so the operator can choose a different slot or adjust the timeout.</p>
-  </section>
-
-  <div class="cs-cta">
-    <a class="cs-btn" href="https://github.com/kharolapiyush/Time_Table_Generator_and_Conflict_Resolver" target="_blank" rel="noopener">View Source ↗</a>
-    <a class="cs-btn ghost" href="index.html#projects">← All Projects</a>
-  </div>
-</main>
-
-<footer class="cs-footer">Piyush Kharola · © 2026</footer>
+  <script type="module" src="js/case.js"></script>
 </body>
 </html>

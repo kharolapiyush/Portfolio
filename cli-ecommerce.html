@@ -1,52 +1,109 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Command-Line E-Commerce System — Case Study | Piyush Kharola</title>
-<meta name="description" content="A terminal-based shopping workflow with product browsing, cart management, and order processing.">
-<link rel="stylesheet" href="casestudy.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Command-Line E-Commerce System — Case Study · Piyush Kharola</title>
+  <meta name="description" content="A console-based shopping system in C: browse products, manage a cart and move through the order flow from a menu.">
+  <link rel="canonical" href="https://piyushkharola.xyz/cli-ecommerce.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Command-Line E-Commerce System — Piyush Kharola">
+  <meta property="og:description" content="A console-based shopping system in C: browse products, manage a cart and move through the order flow from a menu.">
+  <meta property="og:image" content="https://piyushkharola.xyz/assets/img/piyush-portrait.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%232f6df6'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='34' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/case.css">
+  <script>
+    (function () {
+      var t = localStorage.getItem('theme');
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
 </head>
-<body>
-<nav class="cs-nav" aria-label="Case study navigation">
-  <div class="brand"><span class="mono">P</span> Piyush Kharola</div>
-  <a class="back" href="index.html#projects">← Back to Portfolio</a>
-</nav>
+<body class="case-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="app">
+    <header class="toolbar">
+      <a class="brand" href="index.html#projects" aria-label="Piyush Kharola — back to portfolio">
+        <img src="assets/img/piyush-avatar.jpg" alt="" width="34" height="34">
+        <span><strong>Piyush Kharola</strong><small>Software Engineer &amp; iOS Developer</small></span>
+      </a>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html#projects">Projects.xcodeproj</a><span aria-hidden="true">›</span><b>CLIECommerce.swift</b></nav>
+      <div class="toolbar-actions">
+        <div class="segmented segmented-sm" role="group" aria-label="Appearance">
+          <button type="button" data-theme-set="light" aria-label="Light theme"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6"/></svg><span class="hide-md">Light</span></button>
+          <button type="button" data-theme-set="dark" aria-label="Dark theme"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1Z"/></svg><span class="hide-md">Dark</span></button>
+        </div>
+        <a class="btn btn-primary" href="index.html#contact">Message Piyush</a>
+      </div>
+    </header>
 
-<main class="cs-wrap">
-  <div class="cs-eyebrow">Case Study · 04</div>
-  <h1 class="cs-title">Command-Line E-Commerce System</h1>
-  <p class="cs-tag">A terminal-based shopping workflow with product browsing, cart management, and order processing.</p>
+    <div class="layout">
+      <nav class="navigator" aria-label="Case studies">
+        <a class="back-link" href="index.html#projects">← Back to portfolio</a>
+        <p class="nav-root"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 4.5v8h13v-7H7.5l-1.5-1.5z"/></svg>Projects</p>
+        <ul class="files">
+          <li><a href="timetable-generator.html"><i class="fi fi-swift"></i><span><b>TimetableGenerator.swift</b><small>Timetable Generator</small></span></a></li>
+          <li><a href="topicwise-quiz.html"><i class="fi fi-swift"></i><span><b>TopicWiseQuiz.swift</b><small>TopicWise Quiz</small></span></a></li>
+          <li><a href="nfc-attendance.html"><i class="fi fi-swift"></i><span><b>NFCAttendancePro.swift</b><small>NFC Attendance Pro</small></span></a></li>
+          <li><a href="cli-ecommerce.html" class="active" aria-current="page"><i class="fi fi-swift"></i><span><b>CLIECommerce.swift</b><small>CLI E-Commerce</small></span></a></li>
+        </ul>
+      </nav>
 
-  <div class="cs-meta">
-    <div>Focus<strong>Command Line · Shopping Workflow</strong></div>
+      <main class="content case" id="main">
+        <header class="case-hero">
+          <p class="eyebrow"><i class="fi fi-proj"></i>Case study · 04</p>
+          <h1>Command-Line E-Commerce System</h1>
+          <p class="lead">A console-based shopping system in C: browse products, manage a cart and move through the order flow from a menu.</p>
+          <dl class="case-meta">
+            <div><dt>Focus</dt><dd>Command line · Shopping workflow</dd></div>
+            <div><dt>Timeline</dt><dd>Jul – Dec 2025</dd></div>
+            <div><dt>Type</dt><dd>Course project</dd></div>
+            <div><dt>Stack</dt><dd>C · Text-file storage</dd></div>
+          </dl>
+          <div class="case-links">
+            <span class="muted">Source code not public</span>
+            <a class="btn btn-ghost" href="index.html#projects">All projects</a>
+          </div>
+        </header>
+
+        <div class="case-body">
+          <div>
+            <section><h2>Overview</h2><p>ViewKart is a menu-driven e-commerce application written in C. Shoppers sign up or log in, browse the product catalog, and view or edit their cart.</p><p>The transactions are organised into product, cart and order modules so each part of the interaction stays clear.</p></section>
+            <section><h2>The problem</h2><p>A shopping system needs to keep catalog data, each shopper’s selections and order state organised.</p></section>
+            <section><h2>Key features</h2><ul class="features"><li>Main menu for login, sign-up and exit</li><li>Sign-up and login against customer records stored in a text file</li><li>Product catalog (ID, name, brand, price) loaded from items.txt</li><li>View and edit a cart tied to the logged-in customer ID</li><li>Separate source files for login, sign-up, item listing, cart viewing and cart editing</li></ul></section>
+            <section><h2>How it works</h2>
+              <div class="flow" aria-label="Data flow"><span>Main menu</span><i aria-hidden="true">→</i><span>Login / Signup</span><i aria-hidden="true">→</i><span>Customer menu</span><i aria-hidden="true">→</i><span>View items</span><i aria-hidden="true">→</i><span>View cart</span><i aria-hidden="true">→</i><span>Edit cart</span></div>
+              <p>A single menu program includes the login, sign-up, view-items, view-cart and edit-cart modules. Data persists between runs in plain text files: one for products and one for customers and their carts.</p>
+            </section>
+            <section><h2>Notes</h2><p>The source code for this project is not public.</p></section>
+            <section><h2>Technologies</h2><p class="chips"><span>C</span><span>File I/O</span><span>Text-file storage</span><span>Modular design</span></p></section>
+          </div>
+          <aside class="case-side">
+            <div class="sim">
+              <div class="sim-bar"><span class="lights"><i></i><i></i><i></i></span><span>Preview · CLI E-Commerce</span></div>
+              <div class="sim-screen" id="casePreview" data-project="cli"></div>
+              <p class="sim-note">Illustrative preview drawn for this portfolio — not a screenshot.</p>
+            </div>
+          </aside>
+        </div>
+
+        <nav class="case-pager" aria-label="More case studies">
+          <a href="nfc-attendance.html"><small>← Previous</small><b>NFC Attendance Pro</b></a>
+          <a class="next" href="timetable-generator.html"><small>Next →</small><b>Timetable Generator</b></a>
+        </nav>
+
+        <footer class="footer">
+          <span>© <span id="year">2026</span> Piyush Kharola</span>
+          <a href="index.html">piyushkharola.xyz</a>
+        </footer>
+      </main>
+    </div>
   </div>
-
-  <section class="cs-section">
-    <h2 class="cs-h2">The Problem</h2>
-    <p>A shopping system needs to keep catalog data, the shopper’s selections, and order state organized.</p>
-  </section>
-
-  <section class="cs-section">
-    <h2 class="cs-h2">The Approach</h2>
-    <ul>
-      <li>Browse products from the command line.</li>
-      <li>Manage selected products in a shopping cart.</li>
-      <li>Process orders through a dedicated order module.</li>
-    </ul>
-  </section>
-
-  <section class="cs-section">
-    <h2 class="cs-h2">Architecture</h2>
-    <p>The product module handles the catalog. The cart module keeps track of selections, and the order module processes the resulting order.</p>
-  </section>
-
-  <div class="cs-cta">
-
-    <a class="cs-btn ghost" href="index.html#projects">← All Projects</a>
-  </div>
-</main>
-
-<footer class="cs-footer">Piyush Kharola · © 2026</footer>
+  <script type="module" src="js/case.js"></script>
 </body>
 </html>
